@@ -1,0 +1,7 @@
+pdfplumber
+python-docx
+jinja2
+weasyprint
+pytesseract
+pdf2image
+pytesseract 

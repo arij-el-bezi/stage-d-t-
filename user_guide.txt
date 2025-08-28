@@ -1,0 +1,94 @@
+| Logiciel                     | Version recommandée     | Notes                                                                                              |
+| ---------------------------- | ----------------------- | -------------------------------------------------------------------------------------------------- |
+| Python                       | 3.12+                   | Requis pour exécuter Flask et le pipeline Python.                                                  |
+| Pip                          | 23+                     | Pour installer les dépendances Python.                                                             |
+| Ollama CLI                   | Dernière version stable | Requis pour exécuter le modèle LLM localement.                                                     |
+| WeasyPrint                   | 59+                     | Génération PDF à partir du HTML.                                                                   |
+| Tesseract OCR                | 5.3+                    | Pour OCR fallback sur PDF.                                                                         |
+| LibreOffice / docx converter | Dernière version stable | Facultatif pour convertir DOCX si nécessaire.                                                      |
+| Git                          | Dernière version        | Pour cloner le projet si nécessaire.                                                               |
+
+* Installation de l’environnement Python
+
+- Créer un environnement virtuel (recommandé) :
+
+python -m venv venv
+
+
+- Activer l’environnement :
+
+Windows :
+
+venv\Scripts\activate
+
+
+Linux / macOS :
+
+source venv/bin/activate
+
+
+* Mettre à jour pip :
+
+pip install --upgrade pip
+
+
+* Installer les dépendances Python :
+
+
+pip install -r requirements.txt
+
+
+* Installation des outils externes
+- Tesseract OCR
+
+Windows : Télécharger Tesseract OCR
+
+Linux :
+
+sudo apt install tesseract-ocr
+
+
+macOS :
+
+brew install tesseract
+
+* Ollama CLI
+
+Installer via le site officiel : https://ollama.com/
+
+Vérifier la version :
+
+ollama --version
+
+* Installer WeasyPrint
+
+* Installer Tesseract OCR
+
+Dépendances système nécessaires :
+
+# Ubuntu/Debian
+sudo apt install libpango1.0-dev libcairo2 libffi-dev
+
+* Lancer l’application
+
+- Activer l’environnement virtuel.
+
+- Lancer Flask :
+
+python app.py
+
+
+* Ouvrir le navigateur et accéder à :
+
+http://127.0.0.1:5000
+
+
+* Interface Web :
+
+Upload de votre CV (PDF, DOCX, TXT)
+
+Coller le Job Description
+
+Cliquer sur Generate CV
+
+Télécharger le CV généré en PDF

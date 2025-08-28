@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI CV Generator</title>
+
+  <!-- Icons + Animations -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+  <style>
+    /* ===== Base Styles ===== */
+    :root {
+      --primary: #4361ee;
+      --primary-dark: #3652d9;
+      --secondary: #0f1740;
+      --text: #343a40;
+      --text-light: #6c757d;
+      --white: #ffffff;
+      --border-radius: 10px;
+      --box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+    body {
+      background: linear-gradient(-45deg, #f1f4ff, #e6eaff, #f0f8ff, #eef6ff);
+      background-size: 400% 400%;
+      animation: gradient 15s ease infinite;
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    @keyframes gradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    header {
+      background: rgba(255,255,255,0.95);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      position: fixed;
+      top: 0; width: 100%;
+      z-index: 1000;
+    }
+
+    .header-container {
+      max-width: 1200px; margin: 0 auto;
+      padding: 18px 20px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+
+    .logo { font-weight: 700; font-size: 1.4rem; color: var(--primary); display: flex; align-items: center; }
+    .logo i { margin-right: 10px; }
+
+    /* Hero */
+    .hero {
+      height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 0 20px;
+    }
+
+    .hero h1 {
+      font-size: 3rem; color: var(--secondary); margin-bottom: 20px;
+    }
+
+    .hero p {
+      color: var(--text-light);
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      background: var(--primary);
+      color: var(--white);
+      padding: 14px 28px;
+      border-radius: var(--border-radius);
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      box-shadow: var(--box-shadow);
+      transition: all 0.3s ease;
+    }
+    .btn:hover { background: var(--primary-dark); transform: translateY(-3px); }
+
+    /* Upload Form */
+    .upload-container {
+      max-width: 600px;
+      margin: 120px auto 60px;
+      background: var(--white);
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+      animation: fadeInUp 0.8s ease;
+    }
+
+    .upload-container h2 { margin-bottom: 20px; color: var(--secondary); text-align: center; }
+    .upload-container label { font-weight: 600; display: block; margin: 20px 0 10px; }
+
+    input, textarea {
+      width: 100%; padding: 14px; border: 1px solid #ddd; border-radius: 8px;
+      font-size: 1rem;
+    }
+
+    textarea { resize: none; height: 180px; }
+
+    .submit-btn {
+      width: 100%; margin-top: 30px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      padding: 16px;
+      color: var(--white);
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .submit-btn:hover { transform: translateY(-4px); box-shadow: 0 10px 25px rgba(67,97,238,0.3); }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="header-container">
+      <a href="#" class="logo"><i class="fas fa-file-alt"></i> AI CV Generator</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div>
+      <h1>Generate Your CV</h1>
+      <p>Upload your resume, paste the job description, and let AI create a tailored CV for you.</p>
+      <a href="#upload" class="btn">Get Started</a>
+    </div>
+  </section>
+
+  <!-- Upload Form -->
+  <section id="upload" class="upload-container">
+    <h2><i class="fas fa-cloud-upload-alt"></i> Upload & Generate</h2>
+    <form method="POST" enctype="multipart/form-data">
+      <label>Upload Resume:</label>
+      <input type="file" name="resume" accept=".pdf,.doc,.docx" required>
+
+      <label for="job_description">Paste Job Description:</label>
+      <textarea name="job_description" placeholder="Paste the job description here..." required></textarea>
+
+      <button type="submit" class="submit-btn"><i class="fas fa-magic"></i> Generate CV</button>
+    </form>
+  </section>
+</body>
+</html>
